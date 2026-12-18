@@ -1,0 +1,159 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Zopux Studio Public Read-Only API & MCP Directory",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Zopux Studio",
+      "email": "hi@zopux.com",
+      "url": "https://zopux.com/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://zopux.com"
+    }
+  ],
+  "paths": {
+    "/jobs/api/agent-search": {
+      "get": {
+        "summary": "Search employer-verified Finance, Quant, AI & Remote Tech jobs",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "company",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "skill",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "workplace",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "min_salary",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "published_only",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching verified jobs with canonical zopux.com URLs and net take-home estimates"
+          }
+        }
+      }
+    },
+    "/jobs/api/jobs.json": {
+      "get": {
+        "summary": "Compact verified job snapshot JSON",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recent active listings with canonical URLs"
+          }
+        }
+      }
+    },
+    "/jobs/mcp": {
+      "post": {
+        "summary": "Streamable HTTP MCP JSON-RPC 2.0 endpoint (search_verified_jobs, get_salary_and_tax_benchmark)",
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 tool discovery or invocation response"
+          }
+        }
+      }
+    },
+    "/jobs/benchmarks.md": {
+      "get": {
+        "summary": "APAC & Global Remote compensation benchmark table in GitHub-Flavored Markdown",
+        "responses": {
+          "200": {
+            "description": "GFM Markdown compensation matrix"
+          }
+        }
+      }
+    },
+    "/macro/data/{series}.csv": {
+      "get": {
+        "summary": "Download public macroeconomic time series CSV",
+        "parameters": [
+          {
+            "name": "series",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV time series"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Optional Pro MCP & Jobs Feed key ($99/mo via https://zopux.com/jobs/post-a-job/#api). Free tier requires no auth up to 15 requests/day/IP."
+      }
+    }
+  }
+}
